@@ -345,3 +345,25 @@
  .ss9 .burger{width:28px}
  .ss9 .recent td:first-child,.ss9 .recent th:first-child{padding-left:9px}
 }
+
+/* Keep the full dashboard available before the school's first academic year. */
+.ss9 .ss-year-hint{color:#4f6576;font-size:14px;border:1px solid #dde7ec;border-radius:8px;padding:8px 12px}
+.ss9.ss-no-year .banner:after{width:58%;background-size:contain}
+.ss9.ss-no-year .banner>div{max-width:45%}
+.ss9 .ss-first-caption{line-height:1.4}
+.ss9.ss-no-year button:disabled{cursor:default}
+.ss9.ss-no-year .navitem:disabled{color:#768794;background:none}
+.ss9.ss-no-year .metric:disabled{opacity:1;color:var(--ink)}
+.ss9.ss-no-year .metric:disabled:hover{box-shadow:none;border-color:var(--line)}
+.ss9 .ss-first-chart{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:206px;padding:18px 12px;gap:5px}
+.ss9 .ss-first-chart>span{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;background:#e1f5ee;color:#07816e;margin-bottom:9px}
+.ss9 .ss-first-chart small{font-size:14px}
+@media(max-width:760px){
+ .ss9.ss-no-year .banner>div{max-width:100%}
+ .ss9.ss-no-year .banner:after{height:95px;width:60%;right:0;background-size:auto 100%;mask-image:linear-gradient(90deg,transparent,#000 35%)}
+ .ss9.ss-no-year .banner{gap:12px;padding:20px 17px 102px}
+ .ss9.ss-no-year .banner:after{width:100%;max-width:380px}
+ .ss9 .ss-year-hint{display:none}
+ .ss9 .ss-first-chart{min-height:172px}
+}
+

@@ -1,0 +1,45 @@
+.ss10-setup{height:100%;min-width:0;overflow:auto;background:#f4f8fa;color:#142936;font:15px/1.45 GVDM,Arial,sans-serif}
+.ss10-setup main{max-width:1160px;margin:0 auto;padding:22px 32px 48px}
+.ss10-setup header,.ss10-setup header>span,.ss10-setup header>div,.ss10-progress,.ss10-row,.ss10-links,.ss10-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ss10-setup header,.ss10-row,.ss10-heading{justify-content:space-between}
+.ss10-setup header>span{font-size:18px;font-weight:700;color:#093b38}
+.ss10-setup button,.ss10-setup select{padding:8px 13px;border-radius:8px;border:1px solid #dae4e7;background:white;color:#29414e;font-size:14px;font-weight:700;cursor:pointer}
+.ss10-setup .ss10-primary{color:white;background:#087865;border-color:#087865}
+.ss10-setup :where(a,button,select):focus-visible{outline:3px solid #469dc6;outline-offset:2px}
+.ss10-setup button:hover:not(:disabled){background:#07584d;color:white}
+.ss10-setup :disabled{opacity:.54;cursor:default}
+.ss10-setup .ss10-hero{margin:22px 0 24px;padding:27px 31px;border-radius:18px;background:#dff4ed url('/smart_school/static/dashboard/campus.svg') no-repeat right bottom;background-size:auto 95%}
+.ss10-setup .ss10-text{max-width:55%}
+.ss10-setup h1,.ss10-setup h2,.ss10-setup h3{font-family:inherit;color:inherit;margin:0;font-weight:700;letter-spacing:-.025em}
+.ss10-setup h1{font-size:32px;color:#143732}
+.ss10-setup h2{font-size:20px}
+.ss10-setup h3{font-size:17px}
+.ss10-setup p{color:#516977;font-size:14px;margin:6px 0 10px}
+.ss10-setup .ss10-text p{color:#335e56}
+.ss10-setup .ss10-progress{margin-top:17px;color:#086e5e;font-size:14px}
+.ss10-setup progress{width:43%;height:8px;border:0;border-radius:7px;overflow:hidden;appearance:none;background:#fff;accent-color:#07806b}
+.ss10-setup progress::-webkit-progress-bar{background:white}
+.ss10-setup progress::-webkit-progress-value{background:#07806b;border-radius:7px}
+.ss10-setup .ss10-heading{margin:0 0 15px}
+.ss10-setup .ss10-heading small{color:#546c7c;font-size:13px}
+.ss10-setup .ss10-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ss10-setup article{display:flex;gap:13px;background:white;border-radius:13px;border:1px solid #dee7ed;padding:18px 20px;box-shadow:0 2px 4px #24485204}
+.ss10-setup .ss10-body{flex:1;display:flex;flex-direction:column;min-width:0}
+.ss10-setup .ss10-number{flex:none;width:32px;height:32px;border-radius:50%;background:#eef2f8;color:#51677a;display:grid;place-items:center;font-weight:700}
+.ss10-setup .ss10-row{min-height:32px;gap:5px}
+.ss10-setup strong{font-size:13px;color:#956010;background:#fff2db;padding:3px 9px;border-radius:6px}
+.ss10-setup .is-ready :is(.ss10-number,strong){color:#006954;background:#dcf5ed}
+.ss10-setup .ss10-links{margin-top:auto;gap:24px}
+.ss10-setup .ss10-links button,.ss10-setup .ss10-links a{display:inline-flex;align-items:center;gap:5px;font-size:14px;background:none;border:0;color:#00755f;padding:3px 0;font-weight:700}
+.ss10-setup .ss10-links a{color:#4a6375;font-weight:400}
+.ss10-setup .ss10-links button:hover:not(:disabled),.ss10-setup .ss10-links a:hover{background:transparent;color:#004037;text-decoration:underline}
+.ss10-setup footer{margin-top:20px;border-radius:12px;padding:20px 24px 12px;background:#e9eff5}
+@media(max-width:1050px){.ss10-setup .ss10-hero{background-size:48% auto}}
+@media(max-width:810px){.ss10-setup .ss10-grid{grid-template-columns:minmax(0,1fr)}.ss10-setup main{padding:18px}.ss10-setup .ss10-hero{padding:22px}.ss10-setup .ss10-text{max-width:75%}}
+@media(max-width:580px){.ss10-setup .ss10-text{max-width:100%}.ss10-setup .ss10-hero{padding:20px 17px 90px;background-size:auto 85px}.ss10-setup header>div{gap:7px}.ss10-setup header :is(select,button){max-width:100%;padding:7px;font-size:12px}.ss10-setup main{padding:13px}.ss10-setup article{padding:15px 13px;gap:9px}.ss10-setup h1{font-size:27px}.ss10-setup h3{font-size:16px}.ss10-setup .ss10-heading{gap:3px}}
+.ss10-setup header select{width:auto;max-width:min(100%,280px)}
+.ss10-setup header>div{max-width:100%}
+.ss10-setup header>span{min-width:0;overflow-wrap:anywhere}
+.ss10-setup header>span img{flex-shrink:0}
+@media(max-width:800px){.ss10-setup .ss10-progress{max-width:70%}}
+@media(max-width:580px){.ss10-setup .ss10-progress{max-width:none}}

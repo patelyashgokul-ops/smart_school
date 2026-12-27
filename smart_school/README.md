@@ -1,10 +1,14 @@
-# Smart School | Management dashboard, Odoo 20.0.1.1.0
+# Smart School | Management dashboard, Odoo 20.0.1.2.1
 
 This is the dashboard component of the eight-add-on Smart School package. See `smart_school_communications/README.md` for installation and upgrade instructions. The dashboard is part of the existing School menu. No external service or demo dataset is needed.
 
+## School setup
+
+School administrators can open the checklist from the dashboard or School → Configuration → School setup. Its eight checks cover an open school year, grades, sections, subjects, teachers, assignments, periods and first enrollment. Each class needs at least one teaching assignment and one period for the two coverage checks. School-wide counts are independent of the selected year. This checklist does not certify every subject, date or accounting policy. See smart_school_communications/docs/OPERATIONS.md for the four sample CSV files.
+
 ## School overview
 
-- Open **School → Dashboard** as a Principal or School administrator. Select the school company and academic year. A new school needs an academic year and sections under Configuration. A normal installation has no example transactions.
+- Open **School → Dashboard** as a Principal or School administrator. Check the active company. The overview appears even without an academic year. A School administrator can click **Create academic year**, save the new year and open **Set up classes**. A Principal can use **Refresh dashboard** once the administrator has saved the year. Reports and year filters become available when a year exists. A normal installation has no example transactions.
 - Use the date in the banner or the filter button beside the academic year for a class, reference date, Today and PDF or Excel downloads. Changing years resets the class and bounds the date to that year. Select a currency when the school has invoices in multiple currencies.
 - **New admission** opens an application for a registrar in a year accepting applications. **Review applications** opens the filtered list for reviewers and closed years. Access is checked again when the record is saved.
 - The four cards open the roll, daily register detail and fee breakdown. The small lines show changes in active headcount, attendance by recorded day, payments by posting date and balances grouped by due date. A line needs at least two observations.
@@ -33,4 +37,4 @@ School administrators and principals can view school and class totals, including
 
 DM Sans is distributed under the SIL Open Font License. Lucide icon licensing is included alongside the font license in `static/dashboard`. The interface is in English.
 
-Validate the access of multi-role staff, localized accounting settings, fonts, expected data volume and payroll or other customizations on the target host. Large result sets are calculated synchronously. The detail view pages records in the browser. No load capacity is certified. See QA.md for the environment tested. The project author and OPL-1 fields follow the earlier development manifests and require owner confirmation before distribution.
+Validate the access of multi-role staff, localized accounting settings, fonts, expected data volume and payroll or other customizations on the target host. Large result sets are calculated synchronously. The detail view pages records in the browser. No load capacity is certified. See smart_school_communications/QA.md for release checks.

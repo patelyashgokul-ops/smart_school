@@ -1,3 +1,5 @@
+> Historical component test record. Use smart_school_communications/QA.md for the current combined release and installation checks.
+
 # Smart School 20.0.1.1.0 | Release checks
 
 Local QA on 27 December 2026 used Odoo 20.0-20261227 Community, PostgreSQL 16.2, Python 3.12, WeasyPrint 70.0 and fictional school records. The installed application comprises eight modules.

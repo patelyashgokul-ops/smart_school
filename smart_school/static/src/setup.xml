@@ -1,0 +1,51 @@
+<templates xml:space="preserve">
+  <t t-name="smart_school.SetupChecklist">
+    <t t-set="d" t-value="this.state.data"/>
+    <div t-if="d" class="o_action ss10-setup" t-att-aria-busy="this.state.busy">
+      <t t-set="steps" t-value="this.steps"/>
+      <t t-set="done" t-value="steps.filter(s => s.ready).length"/>
+      <main>
+        <header>
+          <span><img src="/smart_school/static/dashboard/mark.svg" width="32" height="32" alt=""/><t t-out="d.school"/></span>
+          <div>
+            <select t-if="d.year_id" aria-label="Academic year" t-att-disabled="this.state.busy" t-on-change="ev => this.reload(+ev.target.value)">
+              <option t-foreach="d.years" t-as="y" t-key="y[0]" t-att-selected="y[0] === d.year_id" t-att-value="y[0]">AY <t t-out="y[1]"/></option>
+            </select>
+            <button type="button" t-att-disabled="this.state.busy" t-on-click="() => this.reload(d.year_id)">Refresh</button>
+            <button class="ss10-primary" type="button" t-on-click="this.dashboard">Dashboard <span aria-hidden="true">→</span></button>
+          </div>
+        </header>
+        <section class="ss10-hero">
+          <div class="ss10-text">
+            <h1>School setup</h1>
+            <p t-if="!d.year_id">Start with an academic year. Then add grades and classes.</p>
+            <p t-elif="d.state === 'closed'">This year is closed. Choose an open year to begin admissions.</p>
+            <p t-elif="d.state === 'planned'">This year is planned. Open it before confirming admissions.</p>
+            <p t-else="">Grades, subjects and teachers are shared across school years.</p>
+            <div class="ss10-progress"><progress t-att-value="done" t-att-max="steps.length" aria-label="Setup checks"/><b><t t-out="done"/> of <t t-out="steps.length"/> checks met</b></div>
+          </div>
+        </section>
+        <div class="ss10-heading"><h2>Setup checklist</h2><small>Counts update when you return or refresh.</small></div>
+        <div class="ss10-grid">
+          <article t-foreach="steps" t-as="step" t-key="step.model" t-att-class="{'is-ready':step.ready}">
+            <div class="ss10-number" t-att-title="step.ready ? 'Check met' : 'Check incomplete'">
+              <span t-if="step.ready" aria-label="Check met">✓</span><t t-else="" t-out="step_index+1"/>
+            </div>
+            <div class="ss10-body">
+              <div class="ss10-row"><h3 t-out="step.title"/><strong t-out="step.label"/></div>
+              <p t-out="step.help"/>
+              <div class="ss10-links">
+                <button type="button" t-att-disabled="step.blocked || this.state.busy" t-att-data-model="step.model" t-att-aria-label="'Open '+step.title" t-on-click="() => this.open(step)">Open <span aria-hidden="true">→</span></button>
+                <a t-if="step.sample" t-att-href="'/smart_school/static/samples/'+step.sample+'.csv'" download="" t-att-aria-label="'Download '+step.title+' CSV'"><span aria-hidden="true">↓</span> Sample CSV</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <footer><h3>Using the samples</h3>
+          <p>Replace the examples with your school’s values. Select only the correct company. Import years and grades before sections, then check the subject codes. Open each list and use Import records to test the file before confirming.</p>
+          <p>These checks show initial records and class coverage. Review every teaching period, billing plan and guardian permission separately.</p>
+        </footer>
+      </main>
+    </div>
+  </t>
+</templates>

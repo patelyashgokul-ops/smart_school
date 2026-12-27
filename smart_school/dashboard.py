@@ -157,6 +157,15 @@ class Dashboard(models.AbstractModel):
                     manager=self.env.user.has_group("smart_school_core.group_manager"), company=company.id, years=[[y.id, y.name] for y in years],
                     today=today.isoformat(), year_id=0, detail=detail)
         if not years and not (year_id or section_id or day or detail):
+            # A fresh company has no year to query. Return the complete overview
+            # shape without creating records or borrowing another school's figures.
+            data.update(
+                day=data["today"], section_id=0, section="No academic year", sections=[],
+                can_admit=False, students=0, occupied=0, roll_history=[], trend=[],
+                daily=attendance(Counter()), upcoming=[], pending=0, payments={},
+                blocks={"totals": {"rows": []}},
+                named=self.env.user.has_group("smart_school_fees.group_billing"),
+            )
             return data
         year = (years.filtered(lambda y: y.id == year_id) if year_id else
                 years.filtered(lambda y: y.date_start <= today <= y.date_end)[:1] or years[:1])

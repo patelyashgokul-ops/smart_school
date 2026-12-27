@@ -21,7 +21,9 @@ export class Dashboard extends Component {
         this.pageSize = 40;
         const cached = returnView?.company === user.activeCompany?.id ? returnView : null;
         returnView = null;
-        const prev = this.props.state?.filters ? this.props.state : cached || {};
+        const targetYear = this.props.action.context?.school_dashboard_year;
+        const prev = targetYear ? { filters: { year_id: targetYear } } :
+            (this.props.state?.filters ? this.props.state : cached || {});
         this.state = proxy({data: null, busy: false, page: 0, report: false,
             panel: "", period: prev.period || 7, currency: prev.currency || ""});
         useSetupAction({getLocalState: () => this.viewOptions()});
@@ -46,6 +48,10 @@ export class Dashboard extends Component {
         this.state.busy = true;
         try {
             const d = await this.orm.call("school.dashboard", "get_dashboard", [], {...this.filters(), ...change});
+            if (!d.year_id) {
+                this.state.report = false;
+                this.state.panel = "";
+            }
             this.state.data = d;
             if (!d.payments?.[this.state.currency]) {
                 this.state.currency = d.blocks?.totals.rows[0]?.[0] || "";
@@ -54,6 +60,24 @@ export class Dashboard extends Component {
         } finally {
             this.state.busy = false;
         }
+    }
+    createYear() {
+        const d = this.state.data;
+        if (!d.manager || d.year_id || this.state.busy) {
+            return;
+        }
+        this.state.panel = "";
+        return this.action.doAction({
+            type: "ir.actions.act_window", name: "Create academic year",
+            res_model: "school.year", views: [[false, "form"]], target: "new",
+            context: {default_company_id: d.company},
+        }, {onClose: () => this.overview()});
+    }
+    openSetup() {
+        this.state.panel = "";
+        return this.action.doAction("smart_school.action_setup_checklist", {
+            additionalContext: {school_setup_year: this.state.data.year_id},
+        });
     }
     changeYear(ev) {
         return this.load({year_id: Number(ev.target.value), section_id: 0, day: false});
