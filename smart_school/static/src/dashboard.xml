@@ -1,0 +1,374 @@
+<templates xml:space="preserve">
+ <t t-name="smart_school.Dashboard">
+  <t t-set="d" t-value="this.state.data"/>
+  <t t-if="d and (!d.year_id or d.detail or this.state.report)" t-call="smart_school.Reports"/>
+  <div t-elif="d" class="o_action ss9" t-att-class="{'open': this.state.panel === 'nav'}"
+       t-att-aria-busy="this.state.busy" t-on-keydown="(ev) => ev.key === 'Escape' &amp;&amp; this.toggle('')">
+   <t t-set="fee" t-value="this.fees"/>
+   <t t-set="chart" t-value="this.chart"/>
+   <t t-set="alerts" t-value="this.alerts"/>
+   <div class="shade" t-on-click="() => this.toggle('')"/>
+   <aside>
+    <div class="brand"><img width="38" height="38" src="/smart_school/static/dashboard/mark.svg" alt=""/>SmartSchool</div>
+    <nav aria-label="School workspace">
+     <div class="navlabel">Workspace</div>
+     <button class="navitem active" t-on-click="this.overview"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Dashboard</button>
+     <button class="navitem" data-report="students" t-on-click="this.select"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>Students</button>
+     <button class="navitem" data-report="day" t-on-click="this.select"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Attendance</button>
+     <button class="navitem" data-report="fees" t-on-click="this.select"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>Fees</button>
+     <button class="navitem" data-report="results" t-on-click="this.select"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V7"/><path d="m16 12 2 2 4-4"/><path d="M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"/></svg>Exams &amp; results</button>
+     <button class="navitem" t-on-click="this.timetable"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>Timetable</button>
+     <button class="navitem" t-on-click="this.events"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 14v2.2l1.6 1"/><path d="M16 2v4"/><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M3 10h5"/><path d="M8 2v4"/><circle cx="16" cy="16" r="6"/></svg>School events</button>
+     <div class="navlabel divide">Family</div>
+     <button class="navitem" t-on-click="() => this.toggle('family')"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Parent portal</button>
+    </nav>
+    <div class="navfoot">
+     <button class="navitem" t-on-click="this.openReport"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg>Reports &amp; exports</button>
+     <button class="navitem" t-on-click="this.overview"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Refresh data</button>
+     <div class="demoLabel"><i/> <t t-out="d.section"/></div>
+    </div>
+   </aside>
+   <div class="main" t-ref="this.scroller">
+    <header>
+     <button class="icon-btn burger" aria-label="Navigation" t-on-click="() => this.toggle('nav')"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+     <div class="school"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M18 4.933V21"/><path d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6"/><path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11"/><path d="M6 4.933V21"/><circle cx="12" cy="9" r="2"/></svg><span t-out="d.school"/></div>
+     <div class="topactions">
+      <label class="select"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+       <select id="school-year" aria-label="Academic year" t-on-change="this.changeYear" t-att-disabled="this.state.busy">
+        <option t-foreach="d.years" t-as="y" t-key="y[0]" t-att-value="y[0]" t-att-selected="y[0] === d.year_id">AY <t t-out="y[1]"/></option>
+       </select><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+      <button class="icon-btn" aria-label="Filters and exports" title="Filters and exports" t-on-click="() => this.toggle('filters')"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg></button>
+      <button class="bell icon-btn" aria-label="Notifications" title="Notifications" t-on-click="() => this.toggle('alerts')"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg><i t-if="alerts.length or d.upcoming.length"/></button>
+      <button class="admin" aria-label="Staff profile" t-on-click="() => this.toggle('user')">
+       <span class="avatar c4" t-out="this.initials(d.username)"/>
+       <span><t t-out="d.username"/><small t-out="d.manager ? 'School admin' : 'Principal'"/></span><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+     </div>
+    </header>
+    <main>
+     <section class="gv-card panel9" t-if="this.state.panel and this.state.panel !== 'nav'">
+      <button class="icon-btn x9" aria-label="Close" t-on-click="() => this.toggle('')">[X:18]</button>
+      <t t-if="this.state.panel === 'family'">
+       <h2>Parent portal</h2>
+       <p>Manage family access for the selected school. Guardians sign in to My School with their own accounts.</p>
+       <button class="link" t-on-click="() => this.openWindow('school.guardian.link','Guardian access')"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>Guardian access</button>
+      </t>
+      <t t-if="this.state.panel === 'user'">
+       <h2 t-out="d.username"/>
+       <p><t t-out="d.school"/> · <t t-out="d.manager ? 'School administrator' : 'Principal'"/></p>
+       <p t-out="d.named ? 'School billing enabled. Receipt downloads are available.' : 'Payments are grouped by class and date.'"/>
+       <button class="link" t-on-click="this.openReport"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Reports and exports</button>
+      </t>
+      <t t-if="this.state.panel === 'alerts'">
+       <h2>Notifications</h2>
+       <p t-if="!alerts.length and !d.upcoming.length">No outstanding items in this selection.</p>
+       <button class="link alert9" t-foreach="alerts" t-as="a" t-key="a_index" t-att-data-report="a.report" t-on-click="this.select"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><t t-out="a.message"/></button>
+       <button class="link alert9" t-foreach="d.upcoming" t-as="e" t-key="e.id" t-on-click="() => this.editEvent(e.id)"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg><t t-out="this.formatDay(e.day,'short')"/> · <t t-out="e.name"/></button>
+      </t>
+      <div t-if="this.state.panel === 'filters'" class="filter9">
+       <label>Class and section
+        <select id="school-class" t-on-change="this.changeSection" t-att-disabled="this.state.busy">
+         <option value="0" t-att-selected="!d.section_id">All classes</option>
+         <option t-foreach="d.sections" t-as="s" t-key="s[0]" t-att-value="s[0]" t-att-selected="s[0] === d.section_id" t-out="s[1]"/>
+        </select>
+       </label>
+       <label>Reference date
+        <input type="date" id="school-date" t-att-value="d.day" t-att-min="d.start" t-att-max="d.end" t-att-disabled="this.state.busy" t-on-change="this.changeDay"/>
+       </label>
+       <button class="link" t-if="d.start &lt;= d.today and d.end >= d.today" t-on-click="() => this.load({day: d.today})">Today</button>
+       <a class="gv-btn ghost" t-att-href="this.url('xlsx')" download="">Excel <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></a>
+       <a class="gv-btn primary" t-att-href="this.url('pdf')" download="">PDF <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></a>
+      </div>
+     </section>
+     <div class="banner">
+      <div>
+       <h1>School overview</h1>
+       <button class="bannerday" t-on-click="() => this.toggle('filters')" title="Change filters"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg><t t-out="this.formatDay(d.day)"/></button>
+      </div>
+      <button class="gv-btn primary" t-on-click="this.admission">
+       <t t-if="d.can_admit"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg>New admission</t>
+       <t t-else=""><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Review applications</t>
+      </button>
+     </div>
+     <div t-if="d.section_id or d.blocks.totals.rows.length > 1" class="context9">
+      <button class="link" t-on-click="() => this.toggle('filters')"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></svg><t t-out="d.section"/></button>
+      <label t-if="d.blocks.totals.rows.length > 1" class="select">
+       <select aria-label="Display currency" t-on-change="(ev) => this.state.currency = ev.target.value">
+        <option t-foreach="d.blocks.totals.rows" t-as="r" t-key="r[0]" t-att-selected="this.state.currency === r[0]" t-out="r[0]"/>
+       </select><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+     </div>
+     <div class="metrics">
+      
+      <button class="metric gv-card violet" data-report="students" t-on-click="this.select">
+       <div><span class="tile"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg></span>Total students</div>
+       <t t-set="sp" t-value="this.spark(d.roll_history)"/>
+       <div class="value"><span t-out="this.fmt(d.students)"/>
+        <svg t-if="sp" class="spark" viewBox="0 0 89 40" role="img" aria-label="Enrollment after each roster change"><title>Enrollment after each roster change</title>
+         <path t-att-d="sp+'V39H0Z'" fill="currentColor" opacity=".09"/>
+         <path t-att-d="sp" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.1"/>
+        </svg>
+       </div>
+       <small><t t-if="d.section_id" t-out="d.section"/><t t-else="">Across <t t-out="d.occupied"/> <t t-out="d.occupied === 1 ? 'section' : 'sections'"/></t></small>
+      </button>
+      <button class="metric gv-card mint" data-report="day" t-on-click="this.select">
+       <div><span class="tile"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><t t-out="d.day === d.today ? 'Attendance today' : 'Daily attendance'"/></div>
+       <t t-set="sp" t-value="this.spark(d.trend.map(r => r[1]))"/>
+       <div class="value"><span t-out="this.pct(d.daily[3])"/>
+        <svg t-if="sp" class="spark" viewBox="0 0 89 40" role="img" aria-label="Attendance on recorded school days"><title>Attendance on recorded school days</title>
+         <path t-att-d="sp+'V39H0Z'" fill="currentColor" opacity=".09"/>
+         <path t-att-d="sp" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.1"/>
+        </svg>
+       </div>
+       <small><t t-if="d.daily[3] !== null"><t t-out="d.daily[0]"/> of <t t-out="d.daily[0]+d.daily[1]"/> marked present</t><t t-else="" t-out="d.daily[2] ? 'Excused only' : 'No confirmed register'"/></small>
+      </button>
+      <button class="metric gv-card blue" data-report="fees" t-on-click="this.select">
+       <div><span class="tile"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>Fees collected</div>
+       <t t-set="sp" t-value="this.spark(fee.payments)"/>
+       <div class="value"><span t-out="fee.paid"/>
+        <svg t-if="sp" class="spark" viewBox="0 0 89 40" role="img" aria-label="Applied amounts by payment date"><title>Applied amounts by payment date</title>
+         <path t-att-d="sp+'V39H0Z'" fill="currentColor" opacity=".09"/>
+         <path t-att-d="sp" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.1"/>
+        </svg>
+       </div>
+       <small><t t-out="fee.billed"/></small>
+      </button>
+      <button class="metric gv-card amber" data-report="fees" t-on-click="this.select">
+       <div><span class="tile"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg></span>Outstanding</div>
+       <t t-set="sp" t-value="this.spark(fee.debts)"/>
+       <div class="value"><span t-out="fee.due"/>
+        <svg t-if="sp" class="spark" viewBox="0 0 89 40" role="img" aria-label="Remaining balances by invoice due date"><title>Remaining balances by invoice due date</title>
+         <path t-att-d="sp+'V39H0Z'" fill="currentColor" opacity=".09"/>
+         <path t-att-d="sp" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.1"/>
+        </svg>
+       </div>
+       <small><t t-out="fee.open"/></small>
+      </button>
+     </div>
+     <div class="columns">
+      <section class="gv-card chartCard">
+       <div class="cardtop"><h2>Attendance trend</h2>
+        <label class="select">
+         <select aria-label="School days" t-on-change="ev => this.state.period = +ev.target.value">
+          <option value="7" t-att-selected="this.state.period === 7">Last 7 days</option>
+          <option value="14" t-att-selected="this.state.period === 14">Last 14 days</option>
+         </select><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+       </div>
+       <div t-if="!chart.pts.length" class="empty9">No confirmed attendance through <t t-out="this.formatDay(d.day,'full')"/>.</div>
+       <div t-else="" class="chart" title="Most recent school days with confirmed present or absent entries">
+        <div class="yaxis"><span t-foreach="chart.axis" t-as="tick" t-key="tick"><t t-out="tick"/>%</span></div>
+        <div class="plot">
+         <svg viewBox="0 0 500 193" preserveAspectRatio="none" aria-label="Daily attendance rate" role="img">
+          <defs><linearGradient id="gvGreen" x2="0" y2="1"><stop stop-color="#13aa88" stop-opacity=".24"/><stop offset="1" stop-color="#13aa88" stop-opacity=".012"/></linearGradient></defs>
+          <path t-foreach="[6,51,96,141,186]" t-as="y" t-key="y" t-att-d="'M0 '+y+'H500'" stroke="#d8e3e5" stroke-dasharray="4 5"/>
+          <path t-if="chart.pts.length > 1" t-att-d="chart.line+'V186H4Z'" fill="url(#gvGreen)"/>
+          <path t-att-d="chart.line" fill="none" stroke="#07987b" stroke-width="3" vector-effect="non-scaling-stroke"/>
+         </svg>
+         <t t-foreach="chart.pts" t-as="p" t-key="p.day">
+          <button class="chartdot" t-att-style="'left:'+p.x/5+'%;top:'+p.y/1.93+'%'" t-on-click="() => this.point(p.day)"
+                  t-att-aria-label="p.day+' attendance '+p.pct+'%'"><b><t t-out="p.label"/> · <t t-out="this.pct(p.pct)"/></b></button>
+          <span t-if="p.show" class="dlabel" t-att-style="'left:'+p.x/5+'%'" t-out="p.label"/>
+         </t>
+        </div>
+       </div>
+      </section>
+      <section class="gv-card donutcard">
+       <div class="cardtop"><h2>Fee collection</h2><button class="link" data-report="fees" t-on-click="this.select">View fees</button></div>
+       <div class="donutrow">
+        <div class="donut" t-att-style="fee.style" title="Payments as a share of payments plus outstanding fees">
+         <div><strong t-out="fee.share"/><span>Collected</span></div>
+        </div>
+        <div class="keys">
+         <div><i/>Collected<strong t-out="fee.paid"/></div><div><i/>Outstanding<strong t-out="fee.due"/></div>
+        </div>
+       </div>
+       <small t-if="fee.adjusted" class="adjust9">Ring excludes credits and adjustments. See View fees for the full breakdown.</small>
+      </section>
+      <section class="gv-card recent" t-att-class="{grouped: !d.named}">
+       <div class="cardtop"><h2>Recent payments</h2><button class="link" data-report="payments" t-on-click="this.select">View all</button></div>
+       <div class="tablewrap" t-if="fee.rows.length">
+        <table>
+         <thead><tr><th t-if="d.named">Student</th><th>Class</th><th t-if="!d.named">Date</th><th>Amount</th><th t-if="d.named">Receipt</th></tr></thead>
+         <tbody><tr t-foreach="fee.rows" t-as="r" t-key="r_index">
+          <td t-if="d.named"><div class="person"><span t-att-class="'avatar c'+r_index" t-out="this.initials(r.pupil)"/>
+           <span><t t-out="r.pupil"/><small t-out="this.formatDay(r.day,'full')"/></span></div></td>
+          <td t-out="r.label"/><td t-if="!d.named" t-out="this.formatDay(r.day,'full')"/>
+          <td><strong t-out="this.money(r.amount,this.state.currency)"/></td>
+          <td t-if="d.named"><a class="link" download="" t-att-href="r.url" t-att-title="'Download receipt '+r.ref" t-att-aria-label="'Download receipt '+r.ref"><span class="fullref" t-out="r.ref"/><span class="shortref">PDF <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></span></a></td>
+         </tr></tbody>
+        </table>
+       </div>
+       <div class="empty9" t-else="">No applied payments for this selection.</div>
+       <small t-if="!d.named and fee.rows.length" class="adjust9">Grouped by class and payment date. Individual receipts require School billing.</small>
+      </section>
+      <section class="gv-card">
+       <div class="cardtop"><h2>Upcoming events</h2>
+        <button class="link" title="Add event" aria-label="Add event" t-on-click="() => this.editEvent()"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 19h6"/><path d="M16 2v4"/><path d="M19 16v6"/><path d="M21 12.598V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.5"/><path d="M3 10h18"/><path d="M8 2v4"/></svg></button>
+       </div>
+       <div class="events">
+        <button t-foreach="d.upcoming" t-as="e" t-key="e.id" class="event" t-on-click="() => this.editEvent(e.id)">
+         <div t-att-class="'date c'+[1,3,2,0][e_index]"><t t-out="+e.day.slice(-2)"/><small t-out="this.formatDay(e.day,'month')"/></div>
+         <div><t t-out="e.name"/><small><t t-out="e.location"/> · <t t-out="e.time"/></small></div>
+        </button>
+        <div class="empty9" t-if="!d.upcoming.length">No events scheduled from <t t-out="this.formatDay(d.day,'full')"/>.</div>
+       </div>
+      </section>
+     </div>
+     <button class="gv-btn ghost more9" t-on-click="this.openReport"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg>Class performance, admissions, exams and transport <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+    </main>
+   </div>
+  </div>
+ </t>
+ <t t-name="smart_school.Reports">
+  <div class="o_action ss7 overflow-auto h-100" t-att-aria-busy="this.state.busy">
+   <t t-set="d" t-value="this.state.data"/>
+   <main t-if="d" class="ss7-wrap">
+    <header class="ss7-top">
+     <div><div class="ss7-kicker" t-out="d.school"/><h1>School reports</h1></div>
+     <div t-if="d.year_id" class="ss7-controls">
+      <button class="ss7-btn" t-on-click="this.overview">← Dashboard</button>
+      <button class="ss7-link" t-on-click="() => this.load()" t-att-disabled="this.state.busy">Refresh</button>
+      <a t-att-href="this.url('xlsx')" class="ss7-btn" download="">Excel ↓</a>
+      <a t-att-href="this.url('pdf')" class="ss7-btn ss7-fill" download="">PDF ↓</a>
+     </div>
+    </header>
+    <div t-if="!d.year_id" class="ss7-box">
+     <h2>Start with an academic year</h2>
+     A school administrator can add the year and class sections in School → Configuration.
+    </div>
+    <t t-else="">
+     <div class="ss7-filters">
+      <label>Academic year
+       <select id="school-year" t-on-change="this.changeYear" t-att-disabled="this.state.busy">
+        <option t-foreach="d.years" t-as="y" t-key="y[0]" t-att-value="y[0]" t-att-selected="y[0] === d.year_id" t-out="y[1]"/>
+       </select>
+      </label>
+      <label>Class and section
+       <select id="school-class" t-on-change="this.changeSection" t-att-disabled="this.state.busy">
+        <option value="0" t-att-selected="!d.section_id">All classes</option>
+        <option t-foreach="d.sections" t-as="s" t-key="s[0]" t-att-value="s[0]" t-att-selected="s[0] === d.section_id" t-out="s[1]"/>
+       </select>
+      </label>
+      <label>Daily reference date
+       <input id="school-date" type="date" t-att-value="d.day" t-att-min="d.start" t-att-max="d.end"
+              t-att-disabled="this.state.busy" t-on-change="this.changeDay"/>
+      </label>
+      <button t-if="d.start &lt;= d.today and d.today &lt;= d.end" class="ss7-btn" t-on-click="() => this.load({day:d.today})">Today</button>
+     </div>
+     <div t-if="d.detail" class="ss7-box ss7-detail">
+      <button class="ss7-link" t-on-click="this.select">← Back</button>
+      <div class="ss7-row"><h2 t-out="d.table.title"/><span><t t-out="d.table.rows.length"/> <t t-out="d.table.rows.length === 1 ? 'row' : 'rows'"/></span></div>
+      <p t-if="d.table.note" t-out="d.table.note"/>
+      <p t-if="!d.table.rows.length">No records for this selection.</p>
+      <div t-else="" class="ss7-scroll">
+       <table>
+        <thead><tr><th t-foreach="d.table.headings" t-as="h" t-key="h_index" t-out="h"/></tr></thead>
+        <tbody><tr t-foreach="this.rows" t-as="r" t-key="r_index">
+         <td t-foreach="r" t-as="val" t-key="val_index" t-out="this.fmt(val)"/>
+        </tr></tbody>
+       </table>
+      </div>
+      <div t-if="d.table.rows.length > this.pageSize" class="ss7-controls">
+       <button t-on-click="() => this.state.page--" t-att-disabled="!this.state.page" class="ss7-btn">Previous</button>
+       Page <t t-out="this.state.page + 1"/>
+       <button t-on-click="() => this.state.page++" t-att-disabled="(this.state.page + 1) * this.pageSize >= d.table.rows.length" class="ss7-btn">Next</button>
+      </div>
+      <small>Excel and PDF include every row for this selection.</small>
+     </div>
+     <t t-else="">
+      <t t-set="b" t-value="d.blocks"/>
+      <div class="ss7-row ss7-strip"><h2>Daily overview</h2><span t-out="d.day"/></div>
+      <div class="ss7-kpis">
+       <button class="ss7-box" t-on-click="this.select" data-report="students">
+        <span>Students</span><strong t-out="this.fmt(d.students)"/><small>On the class roll</small>
+       </button>
+       <button class="ss7-box" t-on-click="this.select" data-report="teachers">
+        <span>Teachers assigned</span><strong t-out="this.fmt(d.teachers)"/><small><t t-out="d.registered"/> registered schoolwide</small>
+       </button>
+       <button class="ss7-box ss7-green" t-on-click="this.select" data-report="day">
+        <span>Daily attendance</span><strong t-out="this.pct(d.daily[3])"/>
+        <small t-if="d.daily[0] + d.daily[1] + d.daily[2]"><t t-out="d.daily[0]"/> present · <t t-out="d.daily[1]"/> absent · <t t-out="d.daily[2]"/> excused</small>
+        <small t-else="">No confirmed register</small>
+       </button>
+       <button class="ss7-box" t-on-click="this.select" data-report="rides">
+        <span>Bus bookings</span><strong t-out="this.fmt(d.seats)"/><small>Bookings by trip</small>
+       </button>
+      </div>
+      <div class="ss7-row ss7-strip"><h2>Academic year</h2><span t-out="d.year"/></div>
+      <div class="ss7-grid">
+       <section class="ss7-box">
+        <div class="ss7-row"><h2>Fee collection</h2><button class="ss7-link" t-on-click="this.select" data-report="fees">By class →</button></div>
+        <p t-if="!b.totals.rows.length">No posted school invoices.</p>
+        <div t-foreach="b.totals.rows" t-as="r" t-key="r[0]" class="ss7-money">
+         <div class="ss7-row">
+          <div><small>Collected</small><strong t-out="this.money(r[2],r[0])"/></div>
+          <div><small>Outstanding</small><strong t-out="this.money(r[4],r[0])"/></div>
+         </div>
+         <div class="ss7-track"><i t-att-style="this.width(r[1] ? 100*r[2]/r[1] : 0)"/></div>
+         <div class="ss7-row"><span>Billed <b t-out="this.money(r[1],r[0])"/></span><span>Credits <t t-out="this.money(r[3],r[0])"/></span></div>
+         <small t-if="r[5]">Surplus <t t-out="this.money(r[5],r[0])"/></small>
+        </div>
+        <p>Current balances by last class in this year. The bar shows payments against billed fees.</p>
+       </section>
+       <section class="ss7-box">
+        <div class="ss7-row"><h2>Attendance</h2><button class="ss7-link" t-on-click="this.select" data-report="monthly">Monthly report →</button></div>
+        <div class="ss7-row ss7-att"><strong t-out="this.pct(d.annual[3])"/>
+         <span><t t-out="d.annual[0]"/> present · <t t-out="d.annual[1]"/> absent · <t t-out="d.annual[2]"/> excused</span>
+        </div>
+        <div class="ss7-chart" t-if="b.monthly.rows.length">
+         <div t-foreach="b.monthly.rows" t-as="r" t-key="r[0]" t-att-title="r[0]">
+          <b t-out="this.pct(r[4])"/><div><i t-att-style="'height:' + (r[4] || 0) + '%'"/></div>
+          <small t-out="this.month(r[0])"/>
+         </div>
+        </div>
+        <p t-else="">No confirmed attendance yet.</p>
+       </section>
+       <section class="ss7-box">
+        <div class="ss7-row"><h2>Class performance</h2><button class="ss7-link" t-on-click="this.select" data-report="results">Results →</button></div>
+        <div class="ss7-row ss7-att"><strong t-out="this.pct(d.performance[4])"/>
+         <span><t t-out="d.performance[1]"/> pass · <t t-out="d.performance[2]"/> fail · <t t-out="d.performance[0]"/> <t t-out="d.performance[0] === 1 ? 'report' : 'reports'"/></span>
+        </div>
+        <div class="ss7-bars">
+         <div t-foreach="b.classes.rows" t-as="r" t-key="r_index">
+          <span t-out="r[0]"/><div class="ss7-track"><i t-att-style="this.width(r[5])"/></div><b t-out="this.pct(r[5])"/>
+         </div>
+        </div>
+        <div class="ss7-row"><small>Mean of published marks</small><button class="ss7-link" t-on-click="this.select" data-report="classes">Class report →</button></div>
+       </section>
+       <section class="ss7-box">
+        <div class="ss7-row"><h2>Admissions</h2><button class="ss7-link" t-on-click="this.select" data-report="applications">Applications →</button></div>
+        <div class="ss7-row ss7-att"><strong t-out="this.fmt(d.admitted)"/><span><t t-out="d.admitted === 1 ? 'first admission' : 'first admissions'"/> · <t t-out="d.applications"/> <t t-out="d.applications === 1 ? 'application' : 'applications'"/></span></div>
+        <div class="ss7-bars">
+         <t t-foreach="b.admissions.rows" t-as="r" t-key="r[0]">
+          <div t-if="r[1]"><span t-out="r[0]"/><div class="ss7-track"><i t-att-style="this.width(100*r[1]/d.applications)"/></div><b t-out="r[1]"/></div>
+         </t>
+        </div>
+        <p>Applications by target class. Promotions are excluded.</p>
+       </section>
+       <section class="ss7-box">
+        <div class="ss7-row"><h2>Exam analysis</h2><button class="ss7-link" t-on-click="this.select" data-report="exams">Exams →</button></div>
+        <div class="ss7-bars ss7-wide">
+         <div t-foreach="b.exams.rows" t-as="r" t-key="r_index"><span><t t-out="r[1]"/> · <t t-out="r[0]"/></span>
+          <div class="ss7-track"><i t-att-style="this.width(r[6])"/></div><b t-out="this.pct(r[6])"/></div>
+        </div>
+        <p t-if="b.exams.rows.length">Pass rate for each published exam.</p>
+        <p t-else="">No published results yet.</p>
+       </section>
+       <section class="ss7-box">
+        <div class="ss7-row"><h2>Bus occupancy</h2><button class="ss7-link" t-on-click="this.select" data-report="buses">Routes →</button></div>
+        <div class="ss7-bars ss7-wide">
+         <div t-foreach="b.buses.rows" t-as="r" t-key="r_index"><span><t t-out="r[0]"/> · <t t-out="r[2]"/></span>
+          <div class="ss7-track"><i t-att-style="this.width(r[5])"/></div><b><t t-out="r[3]"/> / <t t-out="r[4]"/></b></div>
+        </div>
+        <p t-if="b.buses.rows.length" t-out="b.buses.note"/>
+        <p t-else="">No routes for this selection.</p>
+       </section>
+      </div>
+     </t>
+    </t>
+   </main>
+  </div>
+ </t>
+</templates>

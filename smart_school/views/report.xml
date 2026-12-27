@@ -1,0 +1,40 @@
+<odoo>
+  <template id="report">
+    <html lang="en"><head><meta charset="utf-8"/>
+      <style>
+        @page { size:A4; margin:15mm 14mm 17mm;
+          @bottom-left {content:"SMART SCHOOL     /     MANAGEMENT     •     INTERNAL";font:8pt sans-serif;color:#657088}
+          @bottom-right {content:counter(page) "   /   " counter(pages);font:8pt sans-serif;color:#657088}
+        }
+        body{margin:0;color:#25334a;font:10pt/1.4 "DejaVu Sans",sans-serif}
+        header{border-top:4pt solid #117969;background:#f0f6f5;padding:15pt 16pt;border-radius:5pt}
+        header div{color:#11695f;font-weight:bold;font-size:9pt;letter-spacing:.8pt}
+        h1{font-size:19pt;margin:4pt 0}h2{font-size:12pt;margin:13pt 0 5pt;break-after:avoid}
+        p{font-size:8pt;color:#536378;margin:2pt 0 6pt;break-after:avoid}
+        table{width:100%;border-collapse:collapse;font-size:8.6pt}
+        td,th{padding:4pt 6pt;text-align:left;overflow-wrap:anywhere}
+        th{background:#273953;color:white;font-size:8pt}tr{break-inside:avoid}
+        td{border-bottom:.6pt solid #dce3ec}tr:nth-child(even){background:#f5f8fa}
+        section{break-inside:avoid}section.detail{break-inside:auto;margin-top:14pt}section.new{break-before:page}.num{text-align:right}
+        .small{font-size:7.7pt}.gap{color:#67778b;font-style:italic}
+      </style>
+    </head><body>
+      <header><div t-out="d['school']"/><h1 t-out="tables[0]['title'] if d['detail'] else 'Management report'"/>
+        <span t-out="d['year']"/> &#160; / &#160; <span t-out="d['section']"/> &#160; / &#160; Daily reference &#160; <b t-out="d['day']"/>
+      </header>
+      <t t-foreach="tables" t-as="b">
+        <section t-att-class="'detail' if d['detail'] else ('new' if b_index == 3 else '')">
+          <h2 t-if="not d['detail']" t-out="b['title']"/>
+          <p t-if="b['note'] and (d['detail'] or b_index != 2)" t-out="b['note']"/>
+          <p t-if="not b['rows']" class="gap">No records for this selection.</p>
+          <table t-else="" t-att-class="'small' if len(b['headings']) &gt; 6 else ''">
+            <thead><tr><th t-foreach="b['headings']" t-as="h" t-out="h"/></tr></thead>
+            <tbody><tr t-foreach="b['rows']" t-as="row">
+              <td t-foreach="row" t-as="cell" t-out="fmt(cell)"/>
+            </tr></tbody>
+          </table>
+        </section>
+      </t>
+    </body></html>
+  </template>
+</odoo>
