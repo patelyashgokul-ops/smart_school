@@ -367,3 +367,24 @@
  .ss9 .ss-first-chart{min-height:172px}
 }
 
+
+/* Isolated samples share the normal dashboard and report components. */
+.ss9 .banner .ss-demo-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;max-width:100%}
+.ss9 .banner .ss-demo-controls .ghost{border:1px solid #b8dad2;color:#126052;background:#ffffffea}
+.ss9 .banner .ss-demo-controls .ghost:hover{background:#f0fff9;border-color:#26947d}
+.ss9 .ss-sample-badge,.ss7 .ss-sample-badge{display:inline-flex;vertical-align:middle;align-items:center;border-radius:6px;background:#fff3ce;color:#774508;font-size:12px;letter-spacing:.02em;font-weight:700;line-height:1.25;padding:5px 9px;white-space:nowrap}
+.ss9 .ss-sample-ref{color:#14735f;font-size:13px;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .ss9 .banner .ss-demo-controls{gap:7px}
+ .ss9 .banner .ss-demo-controls .gv-btn{font-size:13px;min-height:36px;padding:7px 10px}
+ .ss9 .banner .ss-demo-controls .ss-try .ic{display:none}
+ .ss9:not(.ss-no-year) .banner{padding-bottom:102px;gap:13px}
+ .ss9:not(.ss-no-year) .banner:after{height:96px;width:100%;max-width:365px;right:0;bottom:0;background-size:contain;background-position:right bottom}
+ .ss9 .ss-sample-badge,.ss7 .ss-sample-badge{font-size:11px;padding:4px 7px}
+}
+@media(max-width:379px){
+ .ss9 .banner .ss-demo-controls .gv-btn{font-size:12px;padding:6px 7px}
+ .ss9 .banner .ss-demo-controls .ss-create-year svg{display:none}
+ .ss9.ss-sample .banner h1{font-size:20px}
+}
+

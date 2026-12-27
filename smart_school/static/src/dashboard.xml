@@ -2,7 +2,7 @@
  <t t-name="smart_school.Dashboard">
   <t t-set="d" t-value="this.state.data"/>
   <t t-if="d and d.year_id and (d.detail or this.state.report)" t-call="smart_school.Reports"/>
-  <div t-elif="d" class="o_action ss9" t-att-class="{'open': this.state.panel === 'nav', 'ss-no-year': !d.year_id}"
+  <div t-elif="d" class="o_action ss9" t-att-class="{'open': this.state.panel === 'nav', 'ss-no-year': !d.year_id, 'ss-sample': d.demo}"
        t-att-aria-busy="this.state.busy" t-on-keydown="(ev) => ev.key === 'Escape' &amp;&amp; this.toggle('')">
    <t t-set="fee" t-value="this.fees"/>
    <t t-set="chart" t-value="this.chart"/>
@@ -20,11 +20,11 @@
      <button class="navitem" t-att-disabled="!d.year_id" t-on-click="this.timetable"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>Timetable</button>
      <button class="navitem" t-att-disabled="!d.year_id" t-on-click="this.events"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 14v2.2l1.6 1"/><path d="M16 2v4"/><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M3 10h5"/><path d="M8 2v4"/><circle cx="16" cy="16" r="6"/></svg>School events</button>
      <div class="navlabel divide">Family</div>
-     <button class="navitem" t-on-click="() => this.toggle('family')"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Parent portal</button>
+     <button class="navitem" t-on-click="() => d.demo ? this.demoPage('family') : this.toggle('family')"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Parent portal</button>
     </nav>
     <div class="navfoot">
      <button t-if="d.manager" class="navitem" t-on-click="this.openSetup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 2 2 4-5m-6 14 2 2 4-5M12 6h9m-9 11h9"/></svg>School setup</button>
-     <button class="navitem" t-att-disabled="!d.year_id" t-on-click="this.openReport"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg>Reports &amp; exports</button>
+     <button class="navitem" t-att-disabled="!d.year_id" t-on-click="this.openReport"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg><t t-out="d.demo ? 'Demo reports' : 'Reports &amp; exports'"/></button>
      <button class="navitem" t-on-click="this.overview"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Refresh data</button>
      <div class="demoLabel"><i/> <t t-out="d.section"/></div>
     </div>
@@ -40,11 +40,11 @@
        </select><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
       </label>
       <span t-if="!d.year_id" class="ss-year-hint">No academic year</span>
-      <button t-if="d.year_id" class="icon-btn" aria-label="Filters and exports" title="Filters and exports" t-on-click="() => this.toggle('filters')"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg></button>
+      <button t-if="d.year_id" class="icon-btn" t-att-aria-label="d.demo ? 'Demo filters' : 'Filters and exports'" t-att-title="d.demo ? 'Demo filters' : 'Filters and exports'" t-on-click="() => this.toggle('filters')"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg></button>
       <button class="bell icon-btn" aria-label="Notifications" title="Notifications" t-on-click="() => this.toggle('alerts')"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg><i t-if="alerts.length or d.upcoming.length"/></button>
       <button class="admin" aria-label="Staff profile" t-on-click="() => this.toggle('user')">
        <span class="avatar c4" t-out="this.initials(d.username)"/>
-       <span><t t-out="d.username"/><small t-out="d.manager ? 'School admin' : 'Principal'"/></span><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+       <span><t t-out="d.username"/><small t-out="d.demo ? 'Demo profile' : (d.manager ? 'School admin' : 'Principal')"/></span><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
       </button>
      </div>
     </header>
@@ -58,8 +58,9 @@
       </t>
       <t t-if="this.state.panel === 'user'">
        <h2 t-out="d.username"/>
-       <p><t t-out="d.school"/> · <t t-out="d.manager ? 'School administrator' : 'Principal'"/></p>
-       <p t-out="d.named ? 'School billing enabled. Receipt downloads are available.' : 'Payments are grouped by class and date.'"/>
+       <p><t t-out="d.school"/> · <t t-out="d.demo ? 'Demo profile' : (d.manager ? 'School administrator' : 'Principal')"/></p>
+       <p t-if="d.demo">Fictional records. Exit the demo to work with your own school.</p>
+       <p t-else="" t-out="d.named ? 'School billing enabled. Receipt downloads are available.' : 'Payments are grouped by class and date.'"/>
        <button t-if="d.year_id" class="link" t-on-click="this.openReport"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Reports and exports</button>
       </t>
       <t t-if="this.state.panel === 'alerts'">
@@ -78,20 +79,28 @@
        <label>Reference date
         <input type="date" id="school-date" t-att-value="d.day" t-att-min="d.start" t-att-max="d.end" t-att-disabled="this.state.busy" t-on-change="this.changeDay"/>
        </label>
-       <button class="link" t-if="d.start &lt;= d.today and d.end >= d.today" t-on-click="() => this.load({day: d.today})">Today</button>
-       <a class="gv-btn ghost" t-att-href="this.url('xlsx')" download="">Excel <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></a>
-       <a class="gv-btn primary" t-att-href="this.url('pdf')" download="">PDF <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></a>
+       <button class="link" t-if="d.start &lt;= d.today and d.end >= d.today" t-on-click="() => this.load({day: d.today})"><t t-out="d.demo ? 'Demo date' : 'Today'"/></button>
+       <a t-if="!d.demo" class="gv-btn ghost" t-att-href="this.url('xlsx')" download="">Excel <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></a>
+       <a t-if="!d.demo" class="gv-btn primary" t-att-href="this.url('pdf')" download="">PDF <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></a>
       </div>
      </section>
      <div class="banner">
       <div>
-       <h1>School overview</h1>
+       <h1>School overview <span t-if="d.demo" class="ss-sample-badge">Demo data</span></h1>
        <p t-if="!d.year_id" class="ss-first-caption">
         <t t-if="d.manager">Add your first academic year to get started.</t>
         <t t-else="">Ask your school administrator to add an academic year.</t>
        </p>
        <button t-else="" class="bannerday" t-on-click="() => this.toggle('filters')" title="Change filters"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg><t t-out="this.formatDay(d.day)"/></button>
       </div>
+      <div t-if="d.demo" class="ss-demo-controls">
+       <button class="gv-btn primary ss-sample-year" t-att-disabled="this.state.busy"
+         t-on-click="() => this.load({year_id: d.year_id === 2026 ? 2025 : 2026, section_id:0, day:false, detail:''})">
+        <t t-out="d.year_id === 2026 ? 'View 602 students' : 'View 32 students'"/>
+       </button>
+       <button class="gv-btn ghost ss-exit" t-on-click="this.switchDemo" t-att-disabled="this.state.busy">Exit demo</button>
+      </div>
+      <div t-else="" class="ss-demo-controls">
       <button t-if="!d.year_id and d.manager" class="gv-btn primary ss-create-year" t-on-click="this.createYear">
        <svg class="ic" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 4v16M4 12h16"/></svg>Create academic year
       </button>
@@ -101,6 +110,11 @@
        <t t-if="d.can_admit"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg>New admission</t>
        <t t-else=""><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Review applications</t>
       </button>
+       <button class="gv-btn ghost ss-try" t-att-disabled="this.state.busy" t-on-click="this.switchDemo">
+        <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>
+        View demo
+       </button>
+      </div>
      </div>
      <div t-if="d.section_id or d.blocks.totals.rows.length > 1" class="context9">
       <button class="link" t-on-click="() => this.toggle('filters')"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></svg><t t-out="d.section"/></button>
@@ -211,7 +225,7 @@
            <span><t t-out="r.pupil"/><small t-out="this.formatDay(r.day,'full')"/></span></div></td>
           <td t-out="r.label"/><td t-if="!d.named" t-out="this.formatDay(r.day,'full')"/>
           <td><strong t-out="this.money(r.amount,this.state.currency)"/></td>
-          <td t-if="d.named"><a class="link" download="" t-att-href="r.url" t-att-title="'Download receipt '+r.ref" t-att-aria-label="'Download receipt '+r.ref"><span class="fullref" t-out="r.ref"/><span class="shortref">PDF <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></span></a></td>
+          <td t-if="d.named"><span t-if="d.demo" class="ss-sample-ref" t-out="r.ref"/><a t-else="" class="link" download="" t-att-href="r.url" t-att-title="'Download receipt '+r.ref" t-att-aria-label="'Download receipt '+r.ref"><span class="fullref" t-out="r.ref"/><span class="shortref">PDF <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></span></a></td>
          </tr></tbody>
         </table>
        </div>
@@ -220,7 +234,7 @@
       </section>
       <section class="gv-card">
        <div class="cardtop"><h2>Upcoming events</h2>
-        <button t-if="d.year_id" class="link" title="Add event" aria-label="Add event" t-on-click="() => this.editEvent()"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 19h6"/><path d="M16 2v4"/><path d="M19 16v6"/><path d="M21 12.598V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.5"/><path d="M3 10h18"/><path d="M8 2v4"/></svg></button>
+        <button t-if="d.year_id and !d.demo" class="link" title="Add event" aria-label="Add event" t-on-click="() => this.editEvent()"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 19h6"/><path d="M16 2v4"/><path d="M19 16v6"/><path d="M21 12.598V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.5"/><path d="M3 10h18"/><path d="M8 2v4"/></svg></button>
        </div>
        <div class="events">
         <button t-foreach="d.upcoming" t-as="e" t-key="e.id" class="event" t-on-click="() => this.editEvent(e.id)">
@@ -242,12 +256,13 @@
    <t t-set="d" t-value="this.state.data"/>
    <main t-if="d" class="ss7-wrap">
     <header class="ss7-top">
-     <div><div class="ss7-kicker" t-out="d.school"/><h1>School reports</h1></div>
+     <div><div class="ss7-kicker" t-out="d.school"/><h1>School reports <span t-if="d.demo" class="ss-sample-badge">Demo data</span></h1></div>
      <div t-if="d.year_id" class="ss7-controls">
       <button class="ss7-btn" t-on-click="this.overview">← Dashboard</button>
+      <button t-if="d.demo" class="ss7-btn ss7-fill" t-on-click="this.switchDemo" t-att-disabled="this.state.busy">Exit demo</button>
       <button class="ss7-link" t-on-click="() => this.load()" t-att-disabled="this.state.busy">Refresh</button>
-      <a t-att-href="this.url('xlsx')" class="ss7-btn" download="">Excel ↓</a>
-      <a t-att-href="this.url('pdf')" class="ss7-btn ss7-fill" download="">PDF ↓</a>
+      <a t-if="!d.demo" t-att-href="this.url('xlsx')" class="ss7-btn" download="">Excel ↓</a>
+      <a t-if="!d.demo" t-att-href="this.url('pdf')" class="ss7-btn ss7-fill" download="">PDF ↓</a>
      </div>
     </header>
     <t t-if="d.year_id">
@@ -267,7 +282,7 @@
        <input id="school-date" type="date" t-att-value="d.day" t-att-min="d.start" t-att-max="d.end"
               t-att-disabled="this.state.busy" t-on-change="this.changeDay"/>
       </label>
-      <button t-if="d.start &lt;= d.today and d.today &lt;= d.end" class="ss7-btn" t-on-click="() => this.load({day:d.today})">Today</button>
+      <button t-if="d.start &lt;= d.today and d.today &lt;= d.end" class="ss7-btn" t-on-click="() => this.load({day:d.today})"><t t-out="d.demo ? 'Demo date' : 'Today'"/></button>
      </div>
      <div t-if="d.detail" class="ss7-box ss7-detail">
       <button class="ss7-link" t-on-click="this.select">← Back</button>
@@ -287,7 +302,7 @@
        Page <t t-out="this.state.page + 1"/>
        <button t-on-click="() => this.state.page++" t-att-disabled="(this.state.page + 1) * this.pageSize >= d.table.rows.length" class="ss7-btn">Next</button>
       </div>
-      <small>Excel and PDF include every row for this selection.</small>
+      <small t-if="!d.demo">Excel and PDF include every row for this selection.</small>
      </div>
      <t t-else="">
       <t t-set="b" t-value="d.blocks"/>

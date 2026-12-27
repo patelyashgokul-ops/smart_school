@@ -1,6 +1,12 @@
-# Smart School | Management dashboard, Odoo 20.0.1.2.1
+# Smart School | Management dashboard, Odoo 20.0.1.3.0
 
 This is the dashboard component of the eight-add-on Smart School package. See `smart_school_communications/README.md` for installation and upgrade instructions. The dashboard is part of the existing School menu. No external service or demo dataset is needed.
+
+## View demo
+
+Choose **View demo** in the overview banner. The two bundled CSV files under `sample_data` drive this view without a live school, native demo installation or additional dependencies. They are fictional source registers for the dashboard. Do not import them into a real student list. Calendar anchors are 27 December 2026 for 32 pupils and 16 March 2026 for 602 pupils. Dates before each anchor use the supplied attendance registers. Some names may repeat across the two independent examples.
+
+Sample year and class keys are separate from Odoo record IDs. The preview uses a separate read method, summary cards, charts, class and year selection, parent example and detail tables. It omits financial downloads and write actions. The normal school action and toolbar continue to use the live company. Choose **Exit demo** to go back. See `smart_school_communications/docs/Green-Valley-GU.md` for Gujarati instructions.
 
 ## School setup
 

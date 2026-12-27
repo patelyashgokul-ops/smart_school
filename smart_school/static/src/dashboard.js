@@ -30,6 +30,9 @@ export class Dashboard extends Component {
         onWillStart(() => this.load(prev.filters || {}));
     }
     viewOptions() {
+        if (this.state.data?.demo) {
+            return this.schoolOptions || {};
+        }
         return {
             company: this.state.data?.company, filters: this.filters(),
             period: this.state.period, currency: this.state.currency,
@@ -41,13 +44,37 @@ export class Dashboard extends Component {
             year_id: d.year_id, section_id: d.section_id, day: d.day, detail: d.detail,
         } : {};
     }
-    async load(change = {}) {
+    async switchDemo() {
+        if (this.state.busy) {
+            return;
+        }
+        const showDemo = !this.state.data.demo;
+        if (showDemo) {
+            this.schoolOptions = this.viewOptions();
+        }
+        const options = showDemo ? {} : this.schoolOptions || {};
+        await this.load(options.filters || {}, showDemo);
+        this.state.period = options.period || 7;
+        if (this.state.data.payments[options.currency]) {
+            this.state.currency = options.currency;
+        }
+        this.state.report = false;
+        this.state.panel = "";
+        this.scroller()?.scrollTo(0, 0);
+    }
+    demoPage(name) {
+        this.state.panel = "";
+        return this.load({detail: name});
+    }
+    async load(change = {}, demo = Boolean(this.state.data?.demo)) {
         if (this.state.busy) {
             return;
         }
         this.state.busy = true;
         try {
-            const d = await this.orm.call("school.dashboard", "get_dashboard", [], {...this.filters(), ...change});
+            const method = demo ? "get_demo_dashboard" : "get_dashboard";
+            const filters = demo === Boolean(this.state.data?.demo) ? this.filters() : {};
+            const d = await this.orm.call("school.dashboard", method, [], {...filters, ...change});
             if (!d.year_id) {
                 this.state.report = false;
                 this.state.panel = "";
@@ -74,6 +101,9 @@ export class Dashboard extends Component {
         }, {onClose: () => this.overview()});
     }
     openSetup() {
+        if (this.state.data.demo) {
+            return;
+        }
         this.state.panel = "";
         return this.action.doAction("smart_school.action_setup_checklist", {
             additionalContext: {school_setup_year: this.state.data.year_id},
@@ -116,6 +146,9 @@ export class Dashboard extends Component {
         return this.load({detail: "day", day});
     }
     openWindow(model, title, extra = [], context = {}) {
+        if (this.state.data.demo) {
+            return;
+        }
         const d = this.state.data;
         this.state.panel = "";
         returnView = this.viewOptions();
@@ -130,6 +163,9 @@ export class Dashboard extends Component {
         return {default_year_id: d.year_id, default_section_id: d.section_id || false, default_day: d.day};
     }
     events() {
+        if (this.state.data.demo) {
+            return this.demoPage("events");
+        }
         const d = this.state.data;
         const domain = [["year_id", "=", d.year_id]];
         if (d.section_id) {
@@ -138,6 +174,9 @@ export class Dashboard extends Component {
         return this.openWindow("school.event", "School events", domain, this.eventContext());
     }
     editEvent(id = false) {
+        if (this.state.data.demo) {
+            return this.demoPage("events");
+        }
         this.state.panel = "";
         return this.action.doAction({
             type: "ir.actions.act_window", name: id ? "School event" : "New event",
@@ -146,11 +185,17 @@ export class Dashboard extends Component {
         }, {onClose: () => this.load()});
     }
     timetable() {
+        if (this.state.data.demo) {
+            return this.demoPage("timetable");
+        }
         const d = this.state.data;
         return this.openWindow("school.slot", "Timetable", d.section_id ?
             [["section_id", "=", d.section_id]] : [["section_id.year_id", "=", d.year_id]]);
     }
     admission() {
+        if (this.state.data.demo) {
+            return this.demoPage("applications");
+        }
         const d = this.state.data;
         if (!d.can_admit) {
             return this.openWindow("school.application", "Applications", d.section_id ?
