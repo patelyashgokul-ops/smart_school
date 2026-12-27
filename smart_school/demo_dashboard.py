@@ -119,6 +119,11 @@ def sample_detail(detail, pupils, entrants, payments, days, chosen, events):
     if detail == "payments":
         return table("Payment history", "Date|Class|Currency|Applied|Student|Receipt",
                      [[r["day"], r["label"], "INR", r["amount"], r["pupil"], r["ref"]] for r in payments])
+    if detail == "quizzes":
+        return table("Class quizzes", "Class|Quiz|Subject|Day|Maximum|Status",
+                     [[label, "Fractions", "Mathematics", days[-3], 20, "Draft"]
+                      for label in sorted({p["class"] for p in pupils})],
+                     "Sample draft quizzes. Published assessments appear under Results.")
     if detail == "results":
         return table("Published results", "Student|Class|" + "|".join(SUBJECTS) + "|Total / 500|Mean %",
                      [[p["name"], p["class"], *p["marks"], sum(p["marks"]), sum(p["marks"]) / 5] for p in pupils])

@@ -3,7 +3,7 @@
  'category': 'Education',
  'author': 'Smart School Project',
  'license': 'OPL-1',
- 'version': '20.0.1.3.0',
+ 'version': '20.0.1.3.1',
  'depends': ['smart_school_portal', 'web'],
  'external_dependencies': {'python': ['weasyprint', 'xlsxwriter']},
  'data': ['security/ir.access.csv',

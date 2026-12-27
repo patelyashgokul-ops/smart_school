@@ -1,4 +1,4 @@
-# Smart School | Management dashboard, Odoo 20.0.1.3.0
+# Smart School | Management dashboard, Odoo 20.0.1.3.1
 
 This is the dashboard component of the eight-add-on Smart School package. See `smart_school_communications/README.md` for installation and upgrade instructions. The dashboard is part of the existing School menu. No external service or demo dataset is needed.
 
@@ -7,6 +7,12 @@ This is the dashboard component of the eight-add-on Smart School package. See `s
 Choose **View demo** in the overview banner. The two bundled CSV files under `sample_data` drive this view without a live school, native demo installation or additional dependencies. They are fictional source registers for the dashboard. Do not import them into a real student list. Calendar anchors are 27 December 2026 for 32 pupils and 16 March 2026 for 602 pupils. Dates before each anchor use the supplied attendance registers. Some names may repeat across the two independent examples.
 
 Sample year and class keys are separate from Odoo record IDs. The preview uses a separate read method, summary cards, charts, class and year selection, parent example and detail tables. It omits financial downloads and write actions. The normal school action and toolbar continue to use the live company. Choose **Exit demo** to go back. See `smart_school_communications/docs/Green-Valley-GU.md` for Gujarati instructions.
+
+## Workspace shortcuts
+
+On the live dashboard, the sidebar opens the selected company's students, registers, billing runs, quizzes, exams, published results, timetable, school events and guardian access. The school year and class scope apply when relevant. Guardians are managed across years. The date filter is for the dashboard and report cards. An empty list includes a short setup prompt. Before the first year, creation is hidden for work that needs the year. Reports offer a demo or year setup. Individual bills require School billing. Other dashboard users can open the class summary after the first academic year exists.
+
+The Quizzes shortcut opens short assessments in the existing exam workflow. It sets the Quiz flag on new records. The Exams shortcut lists regular examinations. Both support mark entry, approval, publishing, corrections and reports. Quizzes are excluded from the final exam selector for promotion. Existing assessments remain ordinary exams. The overview and parent results include published assessments of both kinds.
 
 ## School setup
 
@@ -17,11 +23,11 @@ School administrators can open the checklist from the dashboard or School → Co
 - Open **School → Dashboard** as a Principal or School administrator. Check the active company. The overview appears even without an academic year. A School administrator can click **Create academic year**, save the new year and open **Set up classes**. A Principal can use **Refresh dashboard** once the administrator has saved the year. Reports and year filters become available when a year exists. A normal installation has no example transactions.
 - Use the date in the banner or the filter button beside the academic year for a class, reference date, Today and PDF or Excel downloads. Changing years resets the class and bounds the date to that year. Select a currency when the school has invoices in multiple currencies.
 - **New admission** opens an application for a registrar in a year accepting applications. **Review applications** opens the filtered list for reviewers and closed years. Access is checked again when the record is saved.
-- The four cards open the roll, daily register detail and fee breakdown. The small lines show changes in active headcount, attendance by recorded day, payments by posting date and balances grouped by due date. A line needs at least two observations.
+- With a selected year, the four cards open the roll, daily register detail and fee breakdown. Before a year exists they use the same destinations as the sidebar. The small lines show changes in active headcount, attendance by recorded day, payments by posting date and balances grouped by due date. A line needs at least two observations.
 - The line chart uses the last 7 or 14 confirmed school dates with present or absent marks through the reference date. Click a point for the corresponding daily report. The fee ring compares allocated payments with allocated payments plus remaining positive balances. The fee card compares payments to billed fees. Credits and other adjustments can make these percentages differ.
 - **Recent payments** shows up to four rows in the selected currency. **View all** opens payment history across currencies for the selected section and year. Use the receipt link or the compact PDF button on a small screen for authorized downloads.
 - The calendar button adds an event. Set its academic year, local date, school-local time and location. Leave the section blank for the whole year. The overview lists the next four events on or after the reference date. Select an event to edit it, or use **School events** for the full list and archiving. Events are staff records and do not publish notices to families.
-- The bell opens operational reminders and upcoming events. **Parent portal** opens the family access panel. Guardians sign in to My School using their own accounts. The staff shortcut does not impersonate a guardian.
+- The bell opens operational reminders and upcoming events. **Parent portal** opens Guardian access directly in the active school. In demo mode it opens the sample family report. Guardians sign in to My School using their own accounts. The staff shortcut does not impersonate a guardian.
 - **Reports & exports** opens the full report workspace including attendance by month, admissions, class results, exams, teacher assignments and bus routes. Click Dashboard to return. Use Refresh data to reload committed records.
 - Choose Excel or PDF in Filters and exports for an aggregate report. Each detail page exports all matching records, including pages beyond the first 40. The Excel overview has one measure per row for filtering. Filter the Report column before summing to avoid adding school totals to class subtotals. Percentages are given in percentage points. The file has no macros. The PDF uses a live QWeb template and WeasyPrint. Each download runs the query again using the selected filters. Changes committed between viewing and downloading can affect totals.
 - The dashboard is in English. A separate Gujarati operator guide accompanies this release.

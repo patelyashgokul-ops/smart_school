@@ -1,4 +1,4 @@
-import { Component, onWillStart, proxy, signal, useProps } from "@odoo/owl";
+import { Component, markup, onWillStart, proxy, signal, useProps } from "@odoo/owl";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
@@ -128,6 +128,9 @@ export class Dashboard extends Component {
         }
     }
     openReport() {
+        if (!this.state.data.year_id) {
+            return this.toggle("reports");
+        }
         this.state.panel = "";
         this.state.report = true;
     }
@@ -138,40 +141,105 @@ export class Dashboard extends Component {
         await this.load({detail: ""});
     }
     select(ev) {
+        const detail = ev.currentTarget.dataset.report || "";
+        if (!this.state.data.year_id) {
+            return this.workspace(detail);
+        }
         this.state.panel = "";
-        return this.load({detail: ev.currentTarget.dataset.report || ""});
+        return this.load({detail});
+    }
+    // The sidebar opens work lists. Only the cards need a reporting date.
+    // Never send a fictional year, class or pupil to an Odoo business action.
+    workspace(key) {
+        const d = this.state.data;
+        if (d.demo) {
+            return this.demoPage(key);
+        }
+        const scope = (path) => d.section_id ? [[path, "=", d.section_id]] :
+            d.year_id ? [[path + ".year_id", "=", d.year_id]] : [];
+        const context = d.year_id ? {default_day: d.day} : {};
+        const year = d.year_id ? [["year_id", "=", d.year_id]] : [];
+        switch (key) {
+            case "students":
+                return this.openWindow("school.student", "Students",
+                    d.section_id ? [["placement_ids.section_id", "=", d.section_id]] :
+                        d.year_id ? [["enrollment_ids.year_id", "=", d.year_id]] : [],
+                    {}, "Confirm an admission to add the first student to this list.");
+            case "day":
+                return this.openWindow("school.register", "Attendance registers", scope("section_id"),
+                    context, "Create a register for a scheduled class to start recording attendance.");
+            case "fees":
+                if (!d.named) {
+                    if (d.year_id) {
+                        this.state.panel = "";
+                        return this.load({detail: "fees"});
+                    }
+                    return this.toggle("fees");
+                }
+                return this.openWindow("school.billing.run", "Student fees", scope("enrollment_id.section_id"),
+                    {}, "Billing runs appear here after you choose a fee plan and an enrollment.");
+            case "quizzes":
+            case "exams": {
+                const quiz = key === "quizzes";
+                return this.openWindow("school.exam", quiz ? "Quizzes" : "Exams",
+                    [...scope("section_id"), ["is_quiz", "=", quiz]],
+                    {...context, default_is_quiz: quiz, fixed_assessment_type: true,
+                        ...(d.section_id ? {default_section_id: d.section_id} : {})},
+                    quiz ? "Create a short assessment for a class and choose the subjects and marks." :
+                        "Create an exam for a class and add the subjects to assess.");
+            }
+            case "results":
+                return this.openWindow("school.result", "Published results", scope("exam_id.section_id"),
+                    {}, "Results appear after a principal publishes a marked assessment.");
+            case "timetable":
+                return this.openWindow("school.slot", "Timetable", scope("section_id"),
+                    {}, "Set up teaching assignments before adding class periods.");
+            case "events":
+                return this.openWindow("school.event", "School events",
+                    d.section_id ? [...year, ["section_id", "in", [d.section_id, false]]] : year,
+                    d.year_id ? this.eventContext() : {}, "Add an event for a class or the whole school.");
+            case "family":
+                return this.openWindow("school.guardian.link", "Parent portal · Guardian access",
+                    [], {}, "Link guardians to students here. Guardians sign in to My School with their own accounts.");
+        }
+    }
+    async previewReport(key) {
+        if (this.state.busy) {
+            return;
+        }
+        await this.switchDemo();
+        if (this.state.data.demo) {
+            return key === "fees" ? this.demoPage("fees") : this.openReport();
+        }
     }
     point(day) {
         this.state.panel = "";
         return this.load({detail: "day", day});
     }
-    openWindow(model, title, extra = [], context = {}) {
+    openWindow(model, title, extra = [], context = {}, hint = "") {
         if (this.state.data.demo) {
             return;
         }
         const d = this.state.data;
         this.state.panel = "";
         returnView = this.viewOptions();
+        // All help text comes from the fixed workspace labels above.
+        const needsYear = !d.year_id && model !== "school.guardian.link";
+        const setup = d.manager ? "Create an academic year from School → Dashboard." :
+            "Ask your school administrator to create an academic year.";
+        const help = hint ? `<p class="o_view_nocontent_smiling_face">${title}</p><p>${hint}</p>` +
+            (needsYear ? `<p>${setup}</p>` : "") : "";
         return this.action.doAction({
             type: "ir.actions.act_window", name: title, res_model: model,
             views: [[false, "list"], [false, "form"]],
-            domain: [["company_id", "=", d.company], ...extra], context,
+            domain: [["company_id", "=", d.company], ...extra], help: markup(help),
+            context: {...context, default_company_id: d.company,
+                ...(needsYear ? {create: false} : {})},
         });
     }
     eventContext() {
         const d = this.state.data;
         return {default_year_id: d.year_id, default_section_id: d.section_id || false, default_day: d.day};
-    }
-    events() {
-        if (this.state.data.demo) {
-            return this.demoPage("events");
-        }
-        const d = this.state.data;
-        const domain = [["year_id", "=", d.year_id]];
-        if (d.section_id) {
-            domain.push(["section_id", "in", [d.section_id, false]]);
-        }
-        return this.openWindow("school.event", "School events", domain, this.eventContext());
     }
     editEvent(id = false) {
         if (this.state.data.demo) {
@@ -183,14 +251,6 @@ export class Dashboard extends Component {
             res_model: "school.event", views: [[false, "form"]], target: "new",
             res_id: id, context: this.eventContext(),
         }, {onClose: () => this.load()});
-    }
-    timetable() {
-        if (this.state.data.demo) {
-            return this.demoPage("timetable");
-        }
-        const d = this.state.data;
-        return this.openWindow("school.slot", "Timetable", d.section_id ?
-            [["section_id", "=", d.section_id]] : [["section_id.year_id", "=", d.year_id]]);
     }
     admission() {
         if (this.state.data.demo) {

@@ -2,7 +2,7 @@ import csv
 
 from odoo import Command
 from odoo.addons.smart_school_operations.qa.scenario import SchoolScenario
-from odoo.exceptions import AccessError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import file_open
 
@@ -114,4 +114,36 @@ class TestSchoolSetup(TransactionCase):
         self.assertFalse(data["sections"])
         self.assertEqual(data["students"], 0)
         self.assertIn("summary", data["blocks"])
+
+
+    def test_quiz_workflow_and_correction(self):
+        s = self.s
+        quiz = s.as_user("exam", s.principal).with_context(default_is_quiz=True).create({
+            "name": "Fractions quiz", "section_id": s.a.id, "day": "2026-03-02",
+            "subject_ids": [Command.create({"assignment_id": a.id}) for a in s.assignments]})
+        quiz.action_prepare()
+        with self.assertRaises(UserError):
+            quiz.is_quiz = False
+        s.submit(quiz)
+        quiz.action_approve()
+        quiz.action_publish()
+        self.assertTrue(quiz.result_ids)
+        self.assertEqual(quiz.result_ids.total, 440)
+        replacement = quiz.browse(quiz.action_replace()["res_id"])
+        self.assertTrue(replacement.is_quiz)
+        with self.assertRaises(UserError):
+            s.batch(quiz)
+
+    def test_exam_quiz_separation(self):
+        s = self.s
+        original = s.exam("Term")
+        self.assertFalse(original.is_quiz)
+        model = s.as_user("exam", s.manager).with_context(default_is_quiz=True)
+        quiz = model.create(dict(name="Quiz", section_id=s.a.id, day="2025-09-01"))
+        self.assertTrue(quiz.is_quiz)
+        self.assertEqual(model.search([("section_id", "=", s.a.id), ("is_quiz", "=", True)]), quiz)
+        self.assertEqual(model.search([("section_id", "=", s.a.id), ("is_quiz", "=", False)]).ids, original.ids)
+        draft = self.dash.get_demo_dashboard(2025, 13, detail="quizzes")["table"]["rows"]
+        self.assertEqual(len(draft), 1)
+        self.assertEqual(draft[0][0], "Grade 7 · A")
 
